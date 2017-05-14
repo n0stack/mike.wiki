@@ -69,8 +69,7 @@ class AddFlowEntry(app_manager.RyuApp):
         datapath = ev.msg.datapath
         parser = datapath.ofproto_parser
         match = parser.OFPMatch(eth_dst=self.gateway_mac)
-        actions = [parser.OFPActionSetField(eth_src=self.gateway_mac), parser.OFPActionOutput(self.ga
-teway_port)]
+        actions = [parser.OFPActionSetField(eth_src=self.gateway_mac), parser.OFPActionOutput(self.gateway_port)]
         self.add_flow(datapath, 29998, match, actions, 0)
 
     def add_flow(self, datapath, priority, match, actions, idle_timeout):
